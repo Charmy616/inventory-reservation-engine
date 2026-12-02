@@ -1,0 +1,422 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f5f7;
+    color: #252525;
+    font-size: 14px;
+}
+
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    position: fixed;
+    background: #263746;
+    color: white;
+    padding: 25px 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 5px 8px 45px;
+}
+
+.brand-icon {
+    display: none;
+}
+
+.nav-label {
+    color: #aebbc6;
+    font-size: 11px;
+    margin: 0 10px 12px;
+}
+
+.nav-link {
+    color: #e0e5e9;
+    text-decoration: none;
+    padding: 12px;
+    margin-bottom: 5px;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #3b5368;
+    color: white;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 15px 8px;
+    border-top: 1px solid #52616d;
+    color: #d5dce2;
+    font-size: 12px;
+}
+
+.sidebar-bottom strong {
+    display: block;
+    margin-top: 8px;
+}
+
+.status-dot {
+    display: inline-block;
+    height: 8px;
+    width: 8px;
+    background: #42bd83;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.main-content {
+    margin-left: 220px;
+    padding: 28px 32px;
+    max-width: 1600px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    color: #777;
+    margin-bottom: 7px;
+}
+
+h1 {
+    font-size: 25px;
+    font-weight: 600;
+}
+
+.btn {
+    border: 1px solid #cbd2d9;
+    padding: 9px 14px;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+}
+
+.btn-light {
+    background: white;
+    color: #333;
+}
+
+.btn-primary {
+    background: #315f80;
+    color: white;
+    border: 1px solid #315f80;
+}
+
+.objective-card {
+    background: white;
+    border: 1px solid #dfe3e7;
+    border-left: 4px solid #315f80;
+    padding: 20px 22px;
+    margin-bottom: 20px;
+    display: block;
+}
+
+.objective-tag {
+    color: #315f80;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: .5px;
+}
+
+.objective-card h2 {
+    font-size: 19px;
+    margin: 10px 0;
+    font-weight: 600;
+}
+
+.objective-card p {
+    font-size: 13px;
+    color: #60666d;
+    line-height: 1.6;
+    max-width: 800px;
+}
+
+.objective-icon {
+    display: none;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.stat-card,
+.panel {
+    background: white;
+    border: 1px solid #dfe3e7;
+    border-radius: 4px;
+    padding: 17px;
+}
+
+.stat-label {
+    display: block;
+    font-size: 10px;
+    color: #70777e;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.stat-card strong {
+    display: block;
+    font-size: 25px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #263746;
+}
+
+.stat-card small {
+    color: #888;
+    font-size: 11px;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 15px;
+    align-items: start;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 17px;
+    align-items: center;
+}
+
+.panel-heading h2 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.panel-heading p {
+    color: #777;
+    font-size: 11px;
+}
+
+.section-icon {
+    display: none;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.form-grid label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #444;
+}
+
+.form-grid input,
+.form-grid select {
+    display: block;
+    width: 100%;
+    margin-top: 7px;
+    padding: 10px;
+    border: 1px solid #ccd3da;
+    border-radius: 3px;
+    background: white;
+    font-size: 12px;
+    outline: none;
+}
+
+.form-grid input:focus,
+.form-grid select:focus {
+    border-color: #315f80;
+}
+
+.full-width {
+    width: 100%;
+}
+
+.form-grid .full-width {
+    grid-column: 1 / -1;
+}
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+th {
+    background: #f0f2f4;
+    color: #515961;
+    font-size: 11px;
+    text-align: left;
+    padding: 11px 9px;
+    border-bottom: 1px solid #dfe3e7;
+}
+
+td {
+    padding: 11px 9px;
+    font-size: 11px;
+    border-bottom: 1px solid #e9ecef;
+    color: #444;
+}
+
+.empty {
+    text-align: center;
+    padding: 20px;
+    color: #888;
+}
+
+.table-action {
+    background: #edf2f6;
+    color: #315f80;
+    border: 1px solid #cbd5df;
+    border-radius: 3px;
+    padding: 6px 9px;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.delete-action {
+    background: #fff1f0;
+    color: #b34238;
+    border-color: #efceca;
+}
+
+.badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 3px;
+    font-size: 10px;
+}
+
+.badge-active {
+    background: #e5f2e9;
+    color: #287347;
+}
+
+.badge-expired {
+    background: #fff2df;
+    color: #98621d;
+}
+
+.badge-other {
+    background: #eceff2;
+    color: #555;
+}
+
+.message {
+    display: none;
+    padding: 10px;
+    margin-bottom: 10px;
+    font-size: 12px;
+}
+
+.message.success {
+    display: block;
+    background: #e7f4e9;
+    color: #287347;
+}
+
+.message.error {
+    display: block;
+    background: #fff0ef;
+    color: #b34238;
+}
+
+.section-panel {
+    margin-top: 17px;
+}
+
+footer {
+    text-align: center;
+    color: #888;
+    font-size: 11px;
+    padding: 22px;
+}
+
+@media (max-width: 1050px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        padding: 12px;
+    }
+
+    .brand {
+        margin: 5px 8px 15px;
+    }
+
+    .nav-label,
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .nav-link {
+        display: inline-block;
+        padding: 8px;
+        font-size: 11px;
+    }
+
+    .main-content {
+        margin: 0;
+        padding: 18px 12px;
+    }
+
+    .stats-grid {
+        gap: 8px;
+    }
+
+    .stat-card {
+        padding: 12px;
+    }
+
+    .stat-card strong {
+        font-size: 21px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid .full-width {
+        grid-column: auto;
+    }
+
+    .objective-card {
+        padding: 16px;
+    }
+}

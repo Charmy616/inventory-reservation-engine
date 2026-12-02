@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockFlow | Inventory Reservation Engine</title>
+    <link rel="stylesheet" href="/ui/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand"><span class="brand-icon">S</span><span>StockFlow</span></div>
+        <p class="nav-label">WORKSPACE</p>
+        <a class="nav-link active" href="#dashboard">▦ &nbsp; Dashboard</a>
+        <a class="nav-link" href="#inventory">▤ &nbsp; Inventory</a>
+        <a class="nav-link" href="#reservations">▣ &nbsp; Reservations</a>
+        <a class="nav-link" href="#deleted">↺ &nbsp; Restore Stock</a>
+        <div class="sidebar-bottom">
+            <span class="status-dot"></span>
+            Backend connection
+            <strong id="connectionStatus">Checking...</strong>
+        </div>
+    </aside>
+
+    <main class="main-content" id="dashboard">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">MANUFACTURING INVENTORY SYSTEM</p>
+                <h1>Inventory Dashboard</h1>
+            </div>
+            <button class="btn btn-light" onclick="loadDashboard()">↻ Refresh data</button>
+        </header>
+
+        <section class="objective-card">
+            <div>
+                <span class="objective-tag">PROJECT OBJECTIVE</span>
+                <h2>Smarter stock. Safer reservations.</h2>
+                <p>Reserve fabric for customer orders, prevent overselling during simultaneous requests, and automatically release stock when reservations expire.</p>
+            </div>
+            <div class="objective-icon">📦</div>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-label">TOTAL STOCK</span>
+                <strong id="totalStock">0</strong>
+                <small>Units across all fabrics</small>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">RESERVED STOCK</span>
+                <strong id="reservedStock">0</strong>
+                <small>Units held for orders</small>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">AVAILABLE STOCK</span>
+                <strong id="availableStock">0</strong>
+                <small>Units ready to reserve</small>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">ACTIVE RESERVATIONS</span>
+                <strong id="activeReservations">0</strong>
+                <small>Orders currently holding stock</small>
+            </div>
+        </section>
+
+        <section class="content-grid">
+            <div class="panel" id="inventory">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Inventory</h2>
+                        <p>Manage your textile stock</p>
+                    </div>
+                    <span class="section-icon">▤</span>
+                </div>
+
+                <form id="inventoryForm" class="form-grid">
+                    <label>Fabric name
+                        <input id="fabricName" type="text" placeholder="e.g. Cotton" maxlength="150" required>
+                    </label>
+                    <label>Total quantity
+                        <input id="fabricQuantity" type="number" min="1" placeholder="e.g. 500" required>
+                    </label>
+                    <button class="btn btn-primary full-width" type="submit">+ Add inventory</button>
+                </form>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Fabric</th>
+                                <th>Total</th>
+                                <th>Reserved</th>
+                                <th>Available</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventoryTable">
+                            <tr><td colspan="5" class="empty">Loading inventory...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel" id="reservations">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Reserve stock</h2>
+                        <p>Hold fabric for a customer order</p>
+                    </div>
+                    <span class="section-icon">▣</span>
+                </div>
+
+                <form id="reservationForm" class="form-grid">
+                    <label>Order ID
+                        <input id="orderId" type="text" placeholder="e.g. ORD-1001" maxlength="100" required>
+                    </label>
+                    <label>Select fabric
+                        <select id="inventorySelect" required>
+                            <option value="">Add inventory first</option>
+                        </select>
+                    </label>
+                    <label>Quantity to reserve
+                        <input id="reserveQuantity" type="number" min="1" placeholder="e.g. 50" required>
+                    </label>
+                    <label>Reservation duration (minutes)
+                        <input id="duration" type="number" min="1" value="30" required>
+                    </label>
+                    <button class="btn btn-primary full-width" type="submit">Reserve stock</button>
+                </form>
+                <div id="message" class="message" role="status"></div>
+            </div>
+        </section>
+
+        <section class="panel section-panel">
+            <div class="panel-heading">
+                <div>
+                    <h2>Reservation activity</h2>
+                    <p>Track orders and their reservation status</p>
+                </div>
+                <span class="section-icon">◷</span>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Inventory ID</th>
+                            <th>Quantity</th>
+                            <th>Expires at</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reservationTable">
+                        <tr><td colspan="5" class="empty">Loading reservations...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel section-panel" id="deleted">
+            <div class="panel-heading">
+                <div>
+                    <h2>Deleted inventory</h2>
+                    <p>Restore previously deleted stock records</p>
+                </div>
+                <span class="section-icon">↺</span>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fabric</th>
+                            <th>Quantity</th>
+                            <th>Deleted at</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="deletedTable">
+                        <tr><td colspan="4" class="empty">Loading deleted inventory...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>StockFlow · Inventory Reservation Engine · Stage 1 Core Engineering</footer>
+    </main>
+
+    <script src="/ui/app.js"></script>
+</body>
+</html>

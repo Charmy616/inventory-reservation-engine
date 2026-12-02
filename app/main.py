@@ -14,6 +14,9 @@ from app.services.reservation_service import (
     restore_inventory,
 )
 from app.jobs.expiry_job import start_expiry_job, stop_expiry_job
+from sqlalchemy import select
+from fastapi.staticfiles import StaticFiles
+from pathlib import Path
 
 
 @asynccontextmanager
@@ -87,6 +90,61 @@ def get_inventory(inventory_id: int, db: Session = Depends(get_db)):
         "version": inventory.version,
     }
 
+@app.get("/inventory")
+def get_all_inventory(db: Session = Depends(get_db)):
+    inventory_items = db.scalars(
+        select(Inventory).where(Inventory.deleted_at.is_(None))
+    ).all()
+
+    return [
+        {
+            "id": item.id,
+            "fabric_name": item.fabric_name,
+            "total_quantity": item.total_quantity,
+            "reserved_quantity": item.reserved_quantity,
+            "available_quantity": item.total_quantity - item.reserved_quantity,
+            "version": item.version,
+        }
+        for item in inventory_items
+    ]
+
+
+@app.get("/reservations")
+def get_all_reservations(db: Session = Depends(get_db)):
+    reservations = db.scalars(
+        select(Reservation).where(Reservation.deleted_at.is_(None))
+    ).all()
+
+    return [
+        {
+            "reservation_id": item.id,
+            "order_id": item.order_id,
+            "inventory_id": item.inventory_id,
+            "quantity": item.quantity,
+            "status": item.status,
+            "expires_at": item.expires_at,
+            "created_at": item.created_at,
+        }
+        for item in reservations
+    ]
+
+
+@app.get("/deleted-inventory")
+def get_deleted_inventory(db: Session = Depends(get_db)):
+    items = db.scalars(
+        select(Inventory).where(Inventory.deleted_at.is_not(None))
+    ).all()
+
+    return [
+        {
+            "id": item.id,
+            "fabric_name": item.fabric_name,
+            "total_quantity": item.total_quantity,
+            "deleted_at": item.deleted_at,
+        }
+        for item in items
+    ]
+
 
 @app.post("/reservations")
 def create_reservation(
@@ -138,3 +196,12 @@ def restore_inventory_endpoint(
         }
     except ReservationError as error:
         raise HTTPException(status_code=400, detail=str(error))
+
+app.mount(
+    "/ui",
+    StaticFiles(
+        directory=Path(__file__).resolve().parent.parent / "frontend",
+        html=True,
+    ),
+    name="frontend",
+)
